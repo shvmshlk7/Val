@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Moduuu... 💕 Will You Be My Valentine?</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a2c4ff, #fbc2eb, #ff9a9e);
+      background-size: 300% 300%;
+      animation: gradientMove 18s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      position: relative;
+      width: 92%;
+      max-width: 720px;          /* slightly wider for better look */
+      padding: 2.5rem 1.8rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+      text-align: center;
+      z-index: 10;
+      border: 1px solid rgba(255,255,255,0.4);
+      margin: 1.5rem;
+    }
+
+    .elephant {
+      width: 240px;
+      max-width: 70vw;
+      height: auto;
+      margin: 0 auto 1.6rem;
+      display: block;
+      image-rendering: crisp-edges;
+      /* mix-blend-mode: screen; */ /* uncomment if edges still show on gradient */
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      margin-bottom: 2rem;
+      color: #fff;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      line-height: 1.15;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2.2rem;
+    }
+
+    button {
+      font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+      padding: 1.1rem 3rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      min-width: 150px;
+      touch-action: manipulation;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.12);
+      background: #ff3366;
+    }
+
+    #noBtn {
+      background: #777;
+      color: white;
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    #noBtn:hover,
+    #noBtn:active {
+      background: #555;
+      transform: scale(1.05);
+    }
+
+    /* Celebration overlay */
+    .celebration {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 1.8s ease;
+      flex-direction: column;
+    }
+
+    .celebration.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .celebration h1 {
+      font-size: clamp(4rem, 14vw, 7rem);
+      text-shadow: 0 0 40px #ff4d6d;
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%     { transform: scale(1.08); }
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: absolute;
+      font-size: 2.5rem;
+      pointer-events: none;
+      user-select: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-120vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(120vh) rotate(1080deg); opacity: 0; }
+    }
+
+    /* Memory Gallery */
+    .memory-gallery {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      overflow: hidden;
+    }
+
+    .memory-gallery.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .gallery-track {
+      display: flex;
+      animation: scrollHorizontal 130s linear infinite; /* slower = more romantic, adjust seconds */
+      gap: 2.5rem;
+    }
+
+    .gallery-track img {
+      width: 320px;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      flex-shrink: 0;
+    }
+
+    @keyframes scrollHorizontal {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 2rem 1.5rem;
+        max-width: 96%;
+      }
+      .elephant {
+        width: 180px;
+      }
+      .buttons {
+        gap: 1.8rem;
+        flex-direction: column;
+      }
+      button {
+        width: 85%;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 7vw, 2.6rem);
+      }
+      .gallery-track img {
+        width: 240px;
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img 
+      class="elephant" 
+      src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeXRncnFvejFzeXg0bmRjYThmdjBmaDcza2p5cmFna2Rmc2ZzdnNlMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/H7N6iBKZ1F3dsIQYyd/giphy.gif" 
+      alt="cute dancing elephant transparent"
+    />
+    <h1>Moduuu...<br>Will you be my Valentine? 🐘💕</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 😔</button>
+    </div>
+  </div>
+
+  <div class="celebration">
+    <h1>Yayyy! 💞🥹</h1>
+  </div>
+
+  <!-- New memory gallery section -->
+  <div class="memory-gallery" id="memoryGallery">
+    <div class="gallery-track" id="galleryTrack"></div>
+  </div>
+
+  <!-- Replace src with your favorite song's direct MP3 link -->
+  <audio id="loveMusic" loop>
+    <source src="music/love.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const card = document.querySelector('.card');
+    const celebration = document.querySelector('.celebration');
+    const audio = document.getElementById('loveMusic');
+    const memoryGallery = document.getElementById('memoryGallery');
+    const galleryTrack = document.getElementById('galleryTrack');
+
+    // === YOUR MEMORY PHOTOS === Replace these URLs with your own direct image links!
+    const memoryImages = [
+      "img/img 1.jpeg",
+      "img/img 2.jpeg",
+      "img/img 3.jpeg",
+      "img/img 4.jpeg",
+      "img/img 5.jpeg",
+      "img/img 6.jpeg",
+      "img/img 7.jpeg",
+      "img/img 8.jpeg",
+      "img/img 9.jpeg",
+      "img/img 10.jpeg",
+      "img/img 11.jpeg",,
+      "img/img 13.jpeg",
+      "img/img 14.jpeg",
+      "img/img 15.jpeg",
+      "img/img 16.jpeg",
+      "img/img 17.jpeg",
+      "img/img 18.jpeg",
+      "img/img 19.jpeg",
+      "img/img 20.jpeg",
+      "img/img 21.jpeg",
+      "img/img 22.jpeg",
+      // add more as needed (4–10 recommended for nice loop)
+    ];
+
+    function moveNoButton() {
+      const padding = 50;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding * 2;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding * 2;
+
+      const randomX = padding + Math.random() * maxX;
+      const randomY = padding + Math.random() * maxY;
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top  = randomY + 'px';
+      noBtn.style.transform = 'scale(1.1)';
+      noBtn.style.transition = 'all 0.5s ease-out';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      audio.play();
+      card.style.display = 'none';
+      celebration.classList.add('show');
+
+      audio.play().catch(() => {});
+
+      // Confetti
+      const duration = 6000;
+      const end = Date.now() + duration;
+      const interval = setInterval(() => {
+        if (Date.now() > end) return clearInterval(interval);
+        confetti({ particleCount: 7, angle: 60, spread: 60, origin: { x: 0 } });
+        confetti({ particleCount: 7, angle: 120, spread: 60, origin: { x: 1 } });
+        confetti({ particleCount: 10, spread: 80, origin: { y: 0.6 } });
+      }, 300);
+
+      // Hearts
+      setInterval(createHeart, 250);
+
+      // Show memory gallery after delay
+      setTimeout(() => {
+        galleryTrack.innerHTML = '';
+        // Add images twice for seamless infinite scroll
+        [...memoryImages, ...memoryImages].forEach(src => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Our memory';
+          img.loading = 'lazy';
+          galleryTrack.appendChild(img);
+        });
+        memoryGallery.classList.add('show');
+      }, 4000); // 4-second delay — feel free to change (e.g. 3000 for faster)
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = ['❤️','💖','💕','💗','💞','🫶'][Math.floor(Math.random()*6)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 7) + 's';
+      heart.style.fontSize = (Math.random() * 1.6 + 1.5) + 'rem';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 13000);
+    }
+
+    // Play audio on first user interaction (browser policy)
+    document.addEventListener('click', () => audio.play().catch(() => {}), { once: true });
+  </script>
+
+</body>
+</html> 
